@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shooter Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <div id="welcome-screen" class="screen">
+      <h1>Shooter Game</h1>
+      <input type="text" id="username" placeholder="Enter your name">
+      <select id="level">
+        <option value="easy">Easy (30s)</option>
+        <option value="medium">Medium (20s)</option>
+        <option value="hard">Hard (15s)</option>
+      </select>
+      <div class="options">
+        <label>Gun:</label>
+        <input type="radio" name="gun" value="gun1" checked> Gun 1
+        <input type="radio" name="gun" value="gun2"> Gun 2
+      </div>
+      <div class="options">
+        <label>Target:</label>
+        <input type="radio" name="target" value="target1" checked> Target 1
+        <input type="radio" name="target" value="target2"> Target 2
+        <input type="radio" name="target" value="target3"> Target 3
+      </div>
+      <button id="instruction-btn">Instruction</button>
+      <button id="start-btn" disabled>Play Game</button>
+    </div>
+
+    <div id="instruction-popup" class="popup hidden">
+      <h2>Game Instructions</h2>
+      <div class="instruction-content">
+        <h3>Cara Bermain:</h3>
+        <ol>
+          <li><strong>Menggerakkan Senjata:</strong>
+            <ul>
+              <li>Gunakan mouse untuk menggerakkan senjata ke kiri dan kanan</li>
+              <li>Senjata akan mengikuti gerakan mouse Anda</li>
+            </ul>
+          </li>
+          <li><strong>Cara Menembak:</strong>
+            <ul>
+              <li>Klik kiri mouse untuk menembak</li>
+              <li>Arahkan senjata ke target (lingkaran berwarna)</li>
+              <li>Tembak tepat saat senjata sejajar dengan target</li>
+            </ul>
+          </li>
+          <li><strong>Sistem Skor:</strong>
+            <ul>
+              <li>+10 poin untuk setiap target yang kena</li>
+              <li>-5 detik waktu untuk setiap tembakan yang meleset</li>
+            </ul>
+          </li>
+          <li><strong>Kontrol Tambahan:</strong>
+            <ul>
+              <li>Tekan ESC atau tombol Pause untuk menghentikan game</li>
+              <li>Gunakan tombol Continue untuk melanjutkan</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="popup-buttons">
+        <button id="close-instruction" class="exit-button">Keluar</button>
+      </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+      <div id="hud">
+        <div>Player: <span id="player-name"></span></div>
+        <div>Score: <span id="score">0</span></div>
+        <div>Timer: <span id="timer"></span></div>
+        <div><button id="pause-btn">Pause (Esc)</button></div>
+      </div>
+      <canvas id="gameCanvas" width="1000" height="600"></canvas>
+    </div>
+
+    <div id="pause-popup" class="popup hidden">
+      <h2>Game Paused</h2>
+      <button id="continue-btn">Continue</button>
+    </div>
+
+    <div id="gameover-popup" class="popup hidden">
+      <h2>Game Over</h2>
+      <p>Player: <span id="gameover-name"></span></p>
+      <p>Score: <span id="gameover-score"></span></p>
+      <button id="save-score">Save Score</button>
+      <button id="restart-btn">Restart</button>
+    </div>
+
+    <div id="history-screen" class="popup hidden">
+      <h2>Match History</h2>
+      <select id="sort-history">
+        <option value="score">Sort by Score</option>
+        <option value="latest">Sort by Latest</option>
+      </select>
+      <ul id="history-list"></ul>
+      <button id="close-history">Close</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
